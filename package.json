@@ -15,11 +15,10 @@
     "generate:icons": "node scripts/generate-icons.js",
     "generate:og-image": "node scripts/generate-og-image.js",
     "generate:qr-code": "node scripts/generate-qr-code.js",
-    "generate:all": "pnpm run generate:icons && pnpm run generate:og-image && pnpm run generate:qr-code",
+    "generate:all": "aube run generate:icons && aube run generate:og-image && aube run generate:qr-code",
     "sync:assets": "mkdir -p assets && cp -f dist/og-image.png assets/og-image.png && cp -f dist/qr-code.png assets/qr-code.png && cp -f dist/icon-512.png assets/icon-512.png && cp -f dist/icon-192.png assets/icon-192.png && cp -f dist/favicon-32x32.png assets/favicon-32x32.png && cp -f dist/favicon-16x16.png assets/favicon-16x16.png && cp -f dist/apple-touch-icon.png assets/apple-touch-icon.png",
-    "build": "pnpm run build:scripts && vite build && pnpm run build:assets && pnpm run generate:all && pnpm run sync:assets",
-    "lighthouse": "tsx scripts/run-lighthouse.ts",
-    "prepare": "husky"
+    "build": "aube run build:scripts && vite build && aube run build:assets && aube run generate:all && aube run sync:assets",
+    "lighthouse": "tsx scripts/run-lighthouse.ts"
   },
   "keywords": [
     "qr",
@@ -30,9 +29,9 @@
   "author": "",
   "license": "MIT",
   "engines": {
-    "pnpm": ">=10.0.0",
     "node": ">=18.0.0"
   },
+  "packageManager": "aube@2.11.3",
   "devDependencies": {
     "@babel/preset-env": "^7.29.7",
     "@babel/preset-typescript": "^7.29.7",
@@ -47,7 +46,6 @@
     "@zxing/library": "^0.23.0",
     "eslint": "^9.39.5",
     "http-server": "^14.1.1",
-    "husky": "^9.1.7",
     "jest": "^30.4.2",
     "jest-environment-jsdom": "^30.4.1",
     "jsbarcode": "^3.12.3",
@@ -62,11 +60,5 @@
   },
   "dependencies": {
     "jsqr": "^1.4.0"
-  },
-  "pnpm": {
-    "overrides": {
-      "flatted": ">=3.4.2",
-      "qs": ">=6.14.2"
-    }
   }
 }

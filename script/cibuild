@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+#MISE description="Run the same checks as CI merge gates"
+set -euo pipefail
+
+root="$(dirname "$0")"
+cd "$root/.."
+
+"$root/ci-install"
+aube exec playwright install --with-deps chromium
+aube run format:check
+aube run lint
+aube run typecheck
+aube run test
+aube run build
+aube run lighthouse

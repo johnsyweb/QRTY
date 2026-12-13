@@ -1,0 +1,60 @@
+[tools]
+node = "24"
+aube = "2.11.3"
+
+[settings]
+npm.package_manager = "aube"
+
+[tasks.bootstrap]
+description = "Install dependencies with aube"
+run = "aube install"
+
+[tasks.setup]
+description = "Install mise tools and dependencies"
+run = "mise install && aube install"
+
+[tasks.ci-install]
+description = "Frozen dependency install for CI (aube ci)"
+run = "./script/ci-install"
+
+[tasks.cibuild]
+description = "Run the same checks as CI merge gates"
+run = "./script/cibuild"
+
+[tasks.audit]
+description = "Audit dependencies for fixable advisories"
+run = "./script/audit"
+
+[tasks.update]
+description = "Refresh tools and dependencies after git pull"
+run = "mise install && aube install"
+
+[tasks.update-deps]
+description = "Show outdated packages, then update within package.json ranges"
+depends = ["bootstrap"]
+run = "aube outdated || true; aube update"
+
+[tasks.dev]
+description = "Start the Vite development server"
+depends = ["bootstrap"]
+run = "aube run dev"
+
+[tasks.build]
+description = "Production build to dist/"
+depends = ["bootstrap"]
+run = "aube run build"
+
+[tasks.test]
+description = "Run unit tests"
+depends = ["bootstrap"]
+run = "aube run test"
+
+[tasks.lint]
+description = "Run ESLint, Prettier, and TypeScript checks"
+depends = ["bootstrap"]
+run = "aube run format:check && aube run lint && aube run typecheck"
+
+[tasks.lighthouse]
+description = "Run Lighthouse against the preview server"
+depends = ["bootstrap"]
+run = "aube exec playwright install --with-deps chromium && aube run lighthouse"
