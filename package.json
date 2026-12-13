@@ -35,7 +35,7 @@
   "devDependencies": {
     "@babel/preset-env": "^7.29.7",
     "@babel/preset-typescript": "^7.29.7",
-    "@eslint/js": "^9.39.5",
+    "@eslint/js": "^10.0.0",
     "lighthouse": "^13.4.1",
     "@napi-rs/canvas": "^1.0.0",
     "@types/jest": "^30.0.0",
@@ -44,7 +44,7 @@
     "@typescript-eslint/eslint-plugin": "^8.65.0",
     "@typescript-eslint/parser": "^8.65.0",
     "@zxing/library": "^0.23.0",
-    "eslint": "^9.39.5",
+    "eslint": "^10.0.0",
     "http-server": "^14.1.1",
     "jest": "^30.4.2",
     "jest-environment-jsdom": "^30.4.1",
