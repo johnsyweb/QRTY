@@ -31,8 +31,7 @@ type ZXingRGBLuminanceInstance = InstanceType<
   ZXingModule["RGBLuminanceSource"]
 >;
 type ZXingBinarizerConstructor =
-  | ZXingModule["HybridBinarizer"]
-  | ZXingModule["GlobalHistogramBinarizer"];
+  ZXingModule["HybridBinarizer"] | ZXingModule["GlobalHistogramBinarizer"];
 
 const captureBtn = document.getElementById(
   "capture-btn"
@@ -421,12 +420,10 @@ function scanBarcodesFromCanvas(canvas: HTMLCanvasElement): string[] {
       try {
         results = reader.decodeMultiple(binaryBitmap) ?? [];
       } catch (error) {
-        if (
-          !(
-            ZXingLib.NotFoundException &&
-            error instanceof ZXingLib.NotFoundException
-          )
-        ) {
+        if (!(
+          ZXingLib.NotFoundException &&
+          error instanceof ZXingLib.NotFoundException
+        )) {
           throw error;
         }
       }
@@ -439,12 +436,10 @@ function scanBarcodesFromCanvas(canvas: HTMLCanvasElement): string[] {
             results = [singleResult];
           }
         } catch (singleError) {
-          if (
-            !(
-              ZXingLib.NotFoundException &&
-              singleError instanceof ZXingLib.NotFoundException
-            )
-          ) {
+          if (!(
+            ZXingLib.NotFoundException &&
+            singleError instanceof ZXingLib.NotFoundException
+          )) {
             throw singleError;
           }
         }
@@ -497,12 +492,10 @@ function scanBarcodesFromCanvas(canvas: HTMLCanvasElement): string[] {
           results = [pureResult];
         }
       } catch (pureError) {
-        if (
-          !(
-            ZXingLib.NotFoundException &&
-            pureError instanceof ZXingLib.NotFoundException
-          )
-        ) {
+        if (!(
+          ZXingLib.NotFoundException &&
+          pureError instanceof ZXingLib.NotFoundException
+        )) {
           throw pureError;
         }
       } finally {
@@ -580,16 +573,14 @@ function scanBarcodesFromCanvas(canvas: HTMLCanvasElement): string[] {
               break;
             }
           } catch (rowError) {
-            if (
-              !(
-                (ZXingLib.NotFoundException &&
-                  rowError instanceof ZXingLib.NotFoundException) ||
-                (ZXingLib.FormatException &&
-                  rowError instanceof ZXingLib.FormatException) ||
-                (ZXingLib.ChecksumException &&
-                  rowError instanceof ZXingLib.ChecksumException)
-              )
-            ) {
+            if (!(
+              (ZXingLib.NotFoundException &&
+                rowError instanceof ZXingLib.NotFoundException) ||
+              (ZXingLib.FormatException &&
+                rowError instanceof ZXingLib.FormatException) ||
+              (ZXingLib.ChecksumException &&
+                rowError instanceof ZXingLib.ChecksumException)
+            )) {
               throw rowError;
             }
           } finally {

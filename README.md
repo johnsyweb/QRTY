@@ -21,7 +21,7 @@ Whether you receive QR codes via email, screenshots, or any other image format, 
 
 ## Setup
 
-This project uses [mise](https://mise.jdx.dev) for managing software versions and [pnpm](https://pnpm.io) for package management.
+This project uses [mise](https://mise.jdx.dev) for tool versions and [aube](https://aube.jdx.dev/) for package management (see [ADR 0001](docs/adr/0001-aube-paranoid-package-manager.md)).
 
 ### Prerequisites
 
@@ -43,17 +43,11 @@ eval "$(mise activate bash)" # for bash
 
 ### Installation
 
-1. Install the required software versions (Node.js and pnpm):
-
 ```bash
-mise install
+mise run setup
 ```
 
-2. Install project dependencies:
-
-```bash
-pnpm install
-```
+That installs the pinned Node.js and aube versions, then runs `aube install`.
 
 ## Usage
 
@@ -86,21 +80,25 @@ The application is a web app hosted at `www.johnsy.com/QRTY/`. To use it:
 
 ## Development
 
-- `pnpm dev` - Run local development server
+- `mise run dev` / `aube run dev` - Run local development server
   - Served from `http://localhost:5173/QRTY/`
-  - Use `pnpm dev --host` to bind to your local network (e.g. `http://<your-ip>:5173/QRTY/`) for testing on phones/tablets
-- `pnpm preview` - Preview the production build locally
+  - Use `aube run dev -- --host` to bind to your local network (e.g. `http://<your-ip>:5173/QRTY/`) for testing on phones/tablets
+- `aube run preview` - Preview the production build locally
   - Served from `http://localhost:4173/QRTY/` by default
-- `pnpm run lint` - Run ESLint
-- `pnpm run format` - Format code with Prettier
-- `pnpm run format:check` - Check code formatting with Prettier
-- `pnpm run typecheck` - Run TypeScript checks (includes renderer helpers and build scripts)
-- `pnpm run generate:icons` - Generate icon files from SVG
-- `pnpm run generate:og-image` - Generate OpenGraph image
-- `pnpm run generate:qr-code` - Generate QR code image for the site URL
-- `pnpm run generate:all` - Generate all assets
-- `pnpm run build` - Build the site and assets into `dist/` (runs Vite build, copies sitemap and `.nojekyll`, and generates icons, OG image, and QR code)
-- `pnpm run lighthouse` - Run Lighthouse (performance, accessibility, best-practices, SEO) against the preview server; fails if accessibility, best-practices, or SEO score below 100 (used in CI and pre-push)
+- `aube run lint` - Run ESLint
+- `aube run format` - Format code with Prettier
+- `aube run format:check` - Check code formatting with Prettier
+- `aube run typecheck` - Run TypeScript checks (includes renderer helpers and build scripts)
+- `aube run generate:icons` - Generate icon files from SVG
+- `aube run generate:og-image` - Generate OpenGraph image
+- `aube run generate:qr-code` - Generate QR code image for the site URL
+- `aube run generate:all` - Generate all assets
+- `mise run build` / `aube run build` - Build the site and assets into `dist/` (runs Vite build, copies sitemap and `.nojekyll`, and generates icons, OG image, and QR code)
+- `mise run lighthouse` / `aube run lighthouse` - Run Lighthouse (performance, accessibility, best-practices, SEO) against the preview server; fails if accessibility, best-practices, or SEO score below 100 (used in CI)
+- `mise run cibuild` - Frozen install plus format, lint, typecheck, test, build, and Lighthouse (same merge gates as CI)
+- `mise run update-deps` - Show outdated packages, then bump within `package.json` ranges
+- `mise run update` - Refresh tools and dependencies after `git pull`
+- `mise run audit` - Audit dependencies for fixable advisories
 
 ## Requirements
 
@@ -117,19 +115,13 @@ The app uses a unified CI/CD workflow (see `.github/workflows/ci.yml`):
 2. On push to `main`, if all jobs pass, the site is built and deployed to GitHub Pages via the deploy job
 3. Configure the repository’s GitHub Pages source to use the “GitHub Actions” deployment method
 
-**Dependabot**: Weekly dependency and GitHub Actions updates (labels: `dependencies`); minor and patch are grouped. Auto-merge is enabled via repository settings. Require the CI/CD status checks on `main` via branch protection so dependency PRs only merge after success, e.g.:
-
-```bash
-./scripts/set-branch-protection.sh
-```
-
-This requires the `build`, `lint-test`, `lighthouse`, and `validate-html` checks to pass before merging (including Dependabot PRs).
+**Dependencies**: [Mend Renovate](https://github.com/apps/renovate) via [johnsyweb/renovate-config](https://github.com/johnsyweb/renovate-config) owns npm and GitHub Actions updates (see [ADR 0002](docs/adr/0002-renovate-for-dependency-updates.md)). Fleet membership and required checks (including `renovate-verify` from aube-lock) live in [johnsyweb/github-infra](https://github.com/johnsyweb/github-infra).
 
 ### Manual Deployment
 
 To manually deploy to `www.johnsy.com/QRTY/`:
 
-1. Generate assets: `pnpm run build`
+1. Generate assets: `mise run build`
 2. Upload the contents of the `dist/` directory to the web server at `/QRTY/`
 3. Ensure the `.nojekyll` file is included (prevents Jekyll processing on GitHub Pages) - this is generated into `dist/` during the build
 

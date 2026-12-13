@@ -8,16 +8,12 @@ export interface ImageProcessingUtils {
   ) => {
     canvas: HTMLCanvasElement;
     context:
-      | CanvasRenderingContext2D
-      | OffscreenCanvasRenderingContext2D
-      | null;
+      CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D | null;
   };
   addQuietZone: (canvas: HTMLCanvasElement) => {
     canvas: HTMLCanvasElement;
     context:
-      | CanvasRenderingContext2D
-      | OffscreenCanvasRenderingContext2D
-      | null;
+      CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D | null;
   };
   normaliseImageData: (imageData: ImageData) => void;
   computeOtsuThreshold: (histogram: Uint32Array, totalPixels: number) => number;

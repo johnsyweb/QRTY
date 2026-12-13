@@ -1,0 +1,27 @@
+paranoid: true
+packageManagerStrictVersion: true
+# 7 days — aligned with Renovate minimumReleaseAge in johnsyweb/renovate-config
+minimumReleaseAge: 10080
+# Transitive security pins previously under package.json pnpm.overrides.
+overrides:
+  flatted: '>=3.4.2'
+  qs: '>=6.14.2'
+# Lifecycle scripts stay fail-closed. Vite needs esbuild; eslint needs unrs-resolver.
+allowBuilds:
+  esbuild: true
+  unrs-resolver: true
+# chromium-bidi Chrome-for-Testing releases lack OIDC trusted-publisher evidence
+# that aube's paranoid trustPolicy expects (same fleet exception as eventuate).
+trustPolicyExclude:
+  - chromium-bidi
+# Pin darwin and linux (not `current`) so a Linux lockfile refresh in CI still
+# records macOS optional native binaries.
+supportedArchitectures:
+  os:
+    - darwin
+    - linux
+  cpu:
+    - x64
+    - arm64
+  libc:
+    - glibc

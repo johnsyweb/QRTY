@@ -18,8 +18,7 @@ describe("renderer helpers", () => {
   let originalClipboard: Clipboard | undefined;
   let originalShare: typeof navigator.share;
   let originalScrollIntoView:
-    | ((arg?: boolean | ScrollIntoViewOptions) => void)
-    | null;
+    ((arg?: boolean | ScrollIntoViewOptions) => void) | null;
 
   beforeEach(() => {
     jest.resetModules();

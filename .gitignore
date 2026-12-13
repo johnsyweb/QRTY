@@ -1,13 +1,14 @@
 .DS_Store
 
-# Node/PNPM
+# Node / aube
 node_modules/
 dist/
 build/
 
-# Lock files (use pnpm-lock.yaml only)
+# Other lock files (aube-lock.yaml is the source of truth)
 package-lock.json
 yarn.lock
+pnpm-lock.yaml
 
 # Logs
 *.log
@@ -19,4 +20,3 @@ lighthouse-report.json
 # Compiled JavaScript from TypeScript sources
 src/**/*.js
 scripts/**/*.js
-
