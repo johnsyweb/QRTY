@@ -1,6 +1,6 @@
 [tools]
 node = "26"
-aube = "2.11.3"
+aube = "2.13.0"
 
 [settings]
 npm.package_manager = "aube"
