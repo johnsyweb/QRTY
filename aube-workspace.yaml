@@ -4,6 +4,7 @@ packageManagerStrictVersion: true
 minimumReleaseAge: 10080
 # Transitive security pins previously under package.json pnpm.overrides.
 overrides:
+  'parse5@>=7.0.0 <8.1.1': '>=8.1.1'
   flatted: '>=3.4.2'
   qs: '>=6.14.2'
 # Lifecycle scripts stay fail-closed. Vite needs esbuild; eslint needs unrs-resolver.
