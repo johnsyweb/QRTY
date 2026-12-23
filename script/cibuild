@@ -6,6 +6,7 @@ root="$(dirname "$0")"
 cd "$root/.."
 
 "$root/ci-install"
+"$root/audit"
 aube exec playwright install --with-deps chromium
 aube run format:check
 aube run lint
