@@ -4,6 +4,8 @@ packageManagerStrictVersion: true
 minimumReleaseAge: 10080
 # Transitive security pins previously under package.json pnpm.overrides.
 overrides:
+  glob: '>=14.0.6'
+  minimatch: '>=11.0.8'
   'parse5@>=7.0.0 <8.1.1': '>=8.1.1'
   flatted: '>=3.4.2'
   qs: '>=6.14.2'
