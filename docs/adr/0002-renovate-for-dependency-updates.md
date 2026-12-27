@@ -9,7 +9,7 @@ Dependabot does not refresh `aube-lock.yaml`, so a companion workflow would have
 ## Decision
 
 1. **Mend Renovate (hosted)** owns npm and GitHub Actions updates via [johnsyweb/renovate-config](https://github.com/johnsyweb/renovate-config).
-2. **aube-lock workflow** on `renovate/**` regenerates `aube-lock.yaml`, runs `./script/cibuild`, and publishes a `renovate-verify` Check Run on the final HEAD. After a lockfile commit it starts the CI workflows with `workflow_dispatch`, so the real required checks run on that commit. It never publishes copies of those checks: a copy can pass before the real CI has finished.
+2. **aube-lock workflow** on `renovate/**` regenerates `aube-lock.yaml`, runs `./script/cibuild`, and publishes a `renovate-verify` Check Run on the final HEAD. After a lockfile commit it approves the pull request runs waiting on that commit, so the real required checks run there. A `workflow_dispatch` run isn't linked to the pull request, so it can't satisfy them. It never publishes copies of those checks: a copy can pass before the real CI has finished.
 3. **Renovate membership** is declared in [johnsyweb/github-infra](https://github.com/johnsyweb/github-infra).
 4. **Atomic cutover** — `.github/dependabot.yml` and `.github/workflows/dependabot-auto-merge.yml` are removed in the same change that adds Renovate.
 5. **Cooling** — Renovate `minimumReleaseAge: 7 days`; aube `minimumReleaseAge: 10080` (minutes).
