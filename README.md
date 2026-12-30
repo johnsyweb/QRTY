@@ -99,6 +99,7 @@ The application is a web app hosted at `www.johnsy.com/QRTY/`. To use it:
 - `mise run update-deps` - Show outdated packages, then bump within `package.json` ranges
 - `mise run update` - Refresh tools and dependencies after `git pull`
 - `mise run audit` - Audit dependencies for fixable advisories
+- `mise run todos` - Fail when a TODO is more than 7 days old (needs Docker and full git history)
 
 ## Requirements
 
@@ -134,3 +135,5 @@ MIT
 ## Dependency audit
 
 Dependencies are audited on every pull request and push to `main`, and weekly by the [`aube-audit`](.github/workflows/aube-audit.yml) workflow.
+
+When a security fix is too new for `minimumReleaseAge`, add that release to `minimumReleaseAgeExclude` in [`aube-workspace.yaml`](aube-workspace.yaml) and mark temporary overrides with a `TODO`. [glyptodont](https://github.com/johnsyweb/glyptodont) fails CI and `mise run cibuild` once a TODO is more than seven days old, so those pins are removed after the release has aged out. Run the check with `mise run todos`, which needs Docker and the full git history.

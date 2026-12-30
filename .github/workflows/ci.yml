@@ -64,6 +64,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # glyptodont dates TODOs with git blame, which needs full history.
+          fetch-depth: 0
 
       - name: Setup mise
         uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
@@ -98,6 +101,9 @@ jobs:
 
       - name: Audit
         run: ./script/audit
+
+      - name: Check overdue TODOs
+        run: ./script/todos
 
       - name: Check formatting
         run: aube run format:check || (echo "::error::Code is not formatted. Run 'aube run format' to fix." && exit 1)

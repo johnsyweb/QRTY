@@ -2,13 +2,17 @@ paranoid: true
 packageManagerStrictVersion: true
 # 7 days — aligned with Renovate minimumReleaseAge in johnsyweb/renovate-config
 minimumReleaseAge: 10080
+# Patched releases still inside minimumReleaseAge.
+minimumReleaseAgeExclude:
+  - minimatch@11.0.31 # TODO: remove once patched minimatch is older than minimumReleaseAge
+  - "@isaacs/nonrecursive-glob-match@1.1.14" # TODO: remove once this minimatch dependency is older than minimumReleaseAge
 # Transitive security pins previously under package.json pnpm.overrides.
 overrides:
-  glob: '>=14.0.6'
-  minimatch: '>=11.0.8'
-  'parse5@>=7.0.0 <8.1.1': '>=8.1.1'
-  flatted: '>=3.4.2'
-  qs: '>=6.14.2'
+  glob: '>=14.0.6' # TODO: remove this override
+  minimatch: '>=11.0.25' # TODO: remove this override
+  'parse5@>=7.0.0 <8.1.1': '>=8.1.1' # TODO: remove this override
+  flatted: '>=3.4.2' # TODO: remove this override
+  qs: '>=6.14.2' # TODO: remove this override
 # Lifecycle scripts stay fail-closed. Vite needs esbuild; eslint needs unrs-resolver.
 allowBuilds:
   esbuild: true

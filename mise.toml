@@ -25,6 +25,10 @@ run = "./script/cibuild"
 description = "Audit dependencies for fixable advisories"
 run = "./script/audit"
 
+[tasks.todos]
+description = "Fail on TODOs older than the release-age window"
+run = "./script/todos"
+
 [tasks.update]
 description = "Refresh tools and dependencies after git pull"
 run = "mise install && aube install"
