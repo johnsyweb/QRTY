@@ -1,5 +1,7 @@
 ---
 # Matches the 7-day minimumReleaseAge: temporary overrides are stale after that.
+# Age is the reminder; the count only needs to cover the current security pins.
+threshold: 20
 max_age_in_days: 7
 # aube-lock.yaml integrity hashes contain XXX, so only TODO markers count.
 keywords:
