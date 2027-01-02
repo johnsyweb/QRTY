@@ -130,7 +130,7 @@ The app uses only static files (HTML, CSS, JavaScript) and CDN-hosted libraries 
 
 ## License
 
-MIT
+[MIT](LICENSE)
 
 ## Dependency audit
 
