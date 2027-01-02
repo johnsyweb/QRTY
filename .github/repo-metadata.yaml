@@ -1,0 +1,4 @@
+description: QR code decoder using screen capture or file upload
+homepage: "https://www.johnsy.com/QRTY/"
+topics:
+  - qrcode-scanner
